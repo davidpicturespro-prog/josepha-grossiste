@@ -191,17 +191,24 @@ const products = [
 const gallery=document.getElementById("gallery");
 
 
+
 products.forEach((product,index)=>{
   const number=String(index+1).padStart(2,"0");
+
   const card=document.createElement("div");
   card.className="product";
   card.dataset.category=product.category;
 
+  // PHOTO DU PRODUIT
   const photo=document.createElement("img");
   photo.src="Saved%20Pictures/"+product.image;
   photo.alt=product.name;
+  photo.style.width="100%";
+  photo.style.height="220px";
+  photo.style.objectFit="contain";
+  photo.style.display="block";
 
-  // Badge NOUVEAU
+  // BADGE NOUVEAU
   if(product.isNew){
     const badge=document.createElement("span");
     badge.textContent="NOUVEAU";
@@ -209,17 +216,16 @@ products.forEach((product,index)=>{
     card.appendChild(badge);
   }
 
- 
-if(product.onSale){
-  const promo=document.createElement("span");
-  promo.textContent="🔥 PROMOTION";
-  promo.className="promo-badge";
-  card.appendChild(promo);
-}
+  // BADGE PROMOTION
+  if(product.onSale){
+    const promo=document.createElement("span");
+    promo.textContent="🔥 PROMOTION";
+    promo.className="promo-badge";
+    card.appendChild(promo);
+  }
 
-const title=document.createElement("h3");
-title.textContent=product.name;
-
+  const title=document.createElement("h3");
+  title.textContent=product.name;
 
   const price=document.createElement("p");
   price.className="price";
@@ -230,12 +236,15 @@ title.textContent=product.name;
   link.textContent="Commander sur WhatsApp";
   link.target="_blank";
   link.rel="noopener";
+
   link.dataset.messageFr="Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité.";
+
   link.dataset.messageDe="Guten Tag, ich möchte "+product.name+" (Artikel "+number+") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
 
   card.append(photo,title,price,link);
   gallery.appendChild(card);
 });
+
 
 
 function changeLanguage(language){
