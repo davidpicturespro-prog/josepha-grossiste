@@ -35,6 +35,32 @@ section{padding:45px 18px;max-width:1200px;margin:auto}
 .contact{background:#e8eef8;text-align:center;border-radius:12px;padding:30px 15px}
 footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin-top:25px}
 @media(max-width:600px){header h1{font-size:24px}.hero h2{font-size:27px}nav a{display:inline-block;margin:5px 8px}.filter-btn{padding:9px 12px;font-size:13px}}
+
+.new-badge {
+  display: inline-block;
+  background: #ffd45c;
+  color: #082b64;
+  padding: 6px 12px;
+  margin: 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.promo-badge {
+  display: inline-block;
+  background: #e53935;
+  color: white;
+  padding: 6px 12px;
+  margin: 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.price {
+  font-weight: bold;
+  color: #555;
+  margin-top: 8px;
+}
 </style>
 </head>
 <body>
@@ -111,30 +137,64 @@ const products = [
 {image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires",onSale:true}
 ];
 
+
 const gallery = document.getElementById("gallery");
-images.forEach((image,index) => {
+
+products.forEach((product,index) => {
   const number = String(index + 1).padStart(2,"0");
-  const messageFR = "Bonjour, je souhaite commander l'article " + number + ". Merci de m'envoyer les prix et les informations de disponibilité.";
-  const messageDE = "Guten Tag, ich möchte Artikel " + number + " bestellen. Bitte senden Sie mir Preise und Informationen zur Verfügbarkeit.";
+
   const card = document.createElement("div");
   card.className = "product";
-  card.dataset.category = "divers";
+  card.dataset.category = product.category;
+
+  // Photo
   const photo = document.createElement("img");
-  photo.src = "Saved%20Pictures/" + image;
-  photo.alt = "Article " + number;
+  photo.src = "Saved%20Pictures/" + product.image;
+  photo.alt = product.name;
+
+  // Badge nouveauté
+  if(product.isNew){
+    const badge = document.createElement("span");
+    badge.className = "new-badge";
+    badge.textContent = "NOUVEAU";
+    card.appendChild(badge);
+  }
+
+  // Badge promotion
+  if(product.onSale){
+    const badge = document.createElement("span");
+    badge.className = "promo-badge";
+    badge.textContent = "🔥 PROMOTION";
+    card.appendChild(badge);
+  }
+
   const title = document.createElement("h3");
-  title.textContent = "Article " + number;
+  title.textContent = product.name;
+
+  const price = document.createElement("p");
+  price.textContent = "Prix sur demande";
+
   const link = document.createElement("a");
   link.className = "whatsapp order-btn";
   link.textContent = "Commander sur WhatsApp";
-  link.href = "https://api.whatsapp.com/send?phone=237659359179&text=" + encodeURIComponent(messageFR);
   link.target = "_blank";
   link.rel = "noopener";
-  link.dataset.messageFr = messageFR;
-  link.dataset.messageDe = messageDE;
-  card.append(photo,title,link);
+
+  link.dataset.messageFr =
+    "Bonjour, je souhaite commander " + product.name +
+    " (article " + number + "). Merci de m'envoyer le prix et les informations de disponibilité.";
+
+  link.dataset.messageDe =
+    "Guten Tag, ich möchte " + product.name +
+    " (Artikel " + number + ") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
+
+  link.href = "https://api.whatsapp.com/send?phone=237659359179&text=" +
+    encodeURIComponent(link.dataset.messageFr);
+
+  card.append(photo,title,price,link);
   gallery.appendChild(card);
 });
+
 let currentLanguage = "fr";
 function changeLanguage(language) {
   currentLanguage = language;
