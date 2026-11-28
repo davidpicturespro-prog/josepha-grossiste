@@ -156,57 +156,67 @@ footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin
 
 <script>
 const products = [
-{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires"},
+{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true},
 {image:"IMG-20261128-WA0087.jpg",name:"Voiture",category:"vehicules"},
 {image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements"},
 {image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires"},
 {image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0091.jpg",name:"Perruque",category:"accessoires"},
-{image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires"},
+{image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires",isNew:true},
 {image:"IMG-20261128-WA0093.jpg",name:"Voiture",category:"vehicules"},
 {image:"IMG-20261128-WA0094.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0096.jpg",name:"Cagoule",category:"vetements"},
-{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements"},
+{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements",isNew:true},
 {image:"IMG-20261128-WA0100.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0101.jpg",name:"Short",category:"vetements"},
 {image:"IMG-20261128-WA0103.jpg",name:"Voiture",category:"vehicules"},
 {image:"IMG-20261128-WA0104.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0105.jpg",name:"Robe",category:"vetements"},
 {image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements"},
-{image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires"},
+{image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires",isNew:true},
 {image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires"}
 ];
 
 const gallery=document.getElementById("gallery");
 
+
 products.forEach((product,index)=>{
-const number=String(index+1).padStart(2,"0");
-const card=document.createElement("div");
-card.className="product";
-card.dataset.category=product.category;
+  const number=String(index+1).padStart(2,"0");
+  const card=document.createElement("div");
+  card.className="product";
+  card.dataset.category=product.category;
 
-const photo=document.createElement("img");
-photo.src="Saved%20Pictures/"+product.image;
-photo.alt=product.name;
+  const photo=document.createElement("img");
+  photo.src="Saved%20Pictures/"+product.image;
+  photo.alt=product.name;
 
-const title=document.createElement("h3");
-title.textContent=product.name;
+  // Badge NOUVEAU
+  if(product.isNew){
+    const badge=document.createElement("span");
+    badge.textContent="NOUVEAU";
+    badge.className="new-badge";
+    card.appendChild(badge);
+  }
 
-const price=document.createElement("p");
-price.className="price";
-price.textContent="Prix sur demande";
+  const title=document.createElement("h3");
+  title.textContent=product.name;
 
-const link=document.createElement("a");
-link.className="whatsapp order-btn";
-link.textContent="Commander sur WhatsApp";
-link.target="_blank";
-link.rel="noopener";
-link.dataset.messageFr="Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité.";
-link.dataset.messageDe="Guten Tag, ich möchte "+product.name+" (Artikel "+number+") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent="Prix sur demande";
 
-card.append(photo,title,price,link);
-gallery.appendChild(card);
+  const link=document.createElement("a");
+  link.className="whatsapp order-btn";
+  link.textContent="Commander sur WhatsApp";
+  link.target="_blank";
+  link.rel="noopener";
+  link.dataset.messageFr="Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité.";
+  link.dataset.messageDe="Guten Tag, ich möchte "+product.name+" (Artikel "+number+") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
+
+  card.append(photo,title,price,link);
+  gallery.appendChild(card);
 });
+
 
 function changeLanguage(language){
 document.documentElement.lang=language;
