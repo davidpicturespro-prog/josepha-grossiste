@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JOSEPHA GROSSISTE : vêtements, voitures, motos, radios et articles divers. Vente en gros et au détail à Hambourg.">
+  <title>JOSEPHA GROSSISTE | Commerce général</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f7fc; color: #17223b; }
+    header { background: #102b64; color: white; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 23px; font-weight: bold; color: #f5c451; }
+    nav a { color: white; text-decoration: none; margin-left: 15px; }
+    .hero { background: linear-gradient(120deg,#102b64,#2459a5); color: white; text-align: center; padding: 75px 20px; }
+    .hero h1 { font-size: 38px; margin-bottom: 18px; }
+    .hero p { font-size: 18px; line-height: 1.6; }
+    .btn { display: inline-block; background: #e6b943; color: #102b64; padding: 14px 23px; margin-top: 25px; border-radius: 7px; text-decoration: none; font-weight: bold; }
+    section { padding: 55px 6%; }
+    h2 { text-align: center; color: #102b64; margin-bottom: 30px; font-size: 29px; }
+    .intro { text-align: center; line-height: 1.8; max-width: 750px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 20px; }
+    .product { background: white; padding: 28px 18px; text-align: center; border-radius: 12px; box-shadow: 0 3px 15px #00000012; }
+    .product .emoji { font-size: 48px; }
+    .product h3 { margin: 12px 0; color: #102b64; }
+    .product p { color: #657087; line-height: 1.5; }
+    .contact { background: #102b64; color: white; text-align: center; }
+    .contact h2 { color: #f5c451; }
+    .contact p { line-height: 1.9; }
+    footer { background: #091b3e; color: white; text-align: center; padding: 20px; }
+    @media(max-width:600px) {
+      header { justify-content: center; }
+      nav a { margin: 0 7px; font-size: 14px; }
+      .hero h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">★ JOSEPHA GROSSISTE</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <h1>Bienvenue chez JOSEPHA GROSSISTE</h1>
+    <p>Votre partenaire de confiance pour le commerce général.<br>
+    Vente en gros et au détail à Hambourg, Allemagne.</p>
+    <a class="btn" href="https://wa.me/237659359179">Commander sur WhatsApp</a>
+  </section>
+
+  <section>
+    <h2>Qui sommes-nous ?</h2>
+    <p class="intro">
+      JOSEPHA GROSSISTE vous propose une diversité de produits :
+      vêtements, voitures, motos, radios et bien d'autres articles.
+      Notre objectif est de vous offrir un service sérieux et de faciliter
+      vos achats en gros comme au détail.
+    </p>
+  </section>
+
+  <section id="produits">
+    <h2>Nos catégories de produits</h2>
+    <div class="grid">
+      <div class="product"><div class="emoji">👕</div><h3>Vêtements</h3><p>Découvrez nos articles vestimentaires.</p></div>
+      <div class="product"><div class="emoji">🚗</div><h3>Voitures</h3><p>Découvrez nos offres automobiles.</p></div>
+      <div class="product"><div class="emoji">🏍️</div><h3>Motos</h3><p>Différents modèles de motos.</p></div>
+      <div class="product"><div class="emoji">📻</div><h3>Radios et électronique</h3><p>Des équipements et appareils variés.</p></div>
+      <div class="product"><div class="emoji">🛍️</div><h3>Articles divers</h3><p>De nombreux autres produits disponibles.</p></div>
+      <div class="product"><div class="emoji">📦</div><h3>Vente en gros</h3><p>Commandes en gros et au détail.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contactez-nous</h2>
+    <p>JOSEPHA GROSSISTE</p>
+    <p>📍 Hambourg, Allemagne 🇩🇪</p>
+    <p>📱 WhatsApp : +237 659 359 179</p>
+    <a class="btn" href="https://wa.me/237659359179">Nous contacter maintenant</a>
+  </section>
+</main>
+
+<footer>
+  © 2026 JOSEPHA GROSSISTE — Tous droits réservés.
+</footer>
+</body>
+</html>
