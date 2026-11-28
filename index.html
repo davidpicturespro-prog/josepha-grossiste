@@ -37,6 +37,17 @@ section{padding:45px 18px;max-width:1200px;margin:auto}
 footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin-top:25px}
 @media(max-width:600px){header h1{font-size:24px}.hero h2{font-size:27px}nav a{display:inline-block;margin:5px 8px}.filter-btn{padding:9px 12px;font-size:13px}}
 </style>
+.promo-badge {
+  display: inline-block;
+  background: #e53935;
+  color: white;
+  font-weight: bold;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin: 8px 5px;
+}
+
 </head>
 <body>
 
@@ -156,25 +167,25 @@ footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin
 
 <script>
 const products = [
-{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true},
+{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true,onSale:true},
 {image:"IMG-20261128-WA0087.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements"},
-{image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires"},
-{image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires"},
+{image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements"onSale:true},
+{image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires"onSale:true},
+{image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires"onSale:true},
 {image:"IMG-20261128-WA0091.jpg",name:"Perruque",category:"accessoires"},
 {image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires",isNew:true},
 {image:"IMG-20261128-WA0093.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0094.jpg",name:"Talons",category:"accessoires"},
+{image:"IMG-20261128-WA0094.jpg",name:"Talons",category:"accessoires"onSale:true},
 {image:"IMG-20261128-WA0096.jpg",name:"Cagoule",category:"vetements"},
-{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements",isNew:true},
+{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements",isNew:true,onSale:true},
 {image:"IMG-20261128-WA0100.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0101.jpg",name:"Short",category:"vetements"},
 {image:"IMG-20261128-WA0103.jpg",name:"Voiture",category:"vehicules"},
 {image:"IMG-20261128-WA0104.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0105.jpg",name:"Robe",category:"vetements"},
-{image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements"},
+{image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements"onSale:true},
 {image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires",isNew:true},
-{image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires"}
+{image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires"onSale:true}
 ];
 
 const gallery=document.getElementById("gallery");
@@ -198,8 +209,17 @@ products.forEach((product,index)=>{
     card.appendChild(badge);
   }
 
-  const title=document.createElement("h3");
-  title.textContent=product.name;
+ 
+if(product.onSale){
+  const promo=document.createElement("span");
+  promo.textContent="🔥 PROMOTION";
+  promo.className="promo-badge";
+  card.appendChild(promo);
+}
+
+const title=document.createElement("h3");
+title.textContent=product.name;
+
 
   const price=document.createElement("p");
   price.className="price";
