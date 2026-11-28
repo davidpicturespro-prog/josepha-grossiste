@@ -572,6 +572,66 @@ changeLanguage(
   browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr"
 );
 <script>
+
+let currentLanguage = "fr";
+
+function updateOrderButtons() {
+  document.querySelectorAll(".order-btn").forEach(button => {
+    const number = button.dataset.item;
+
+    const message = currentLanguage === "de"
+      ? "Guten Tag, ich interessiere mich für Artikel " + number + ". Bitte senden Sie mir den Preis."
+      : "Bonjour, je souhaite connaître le prix de l'article " + number + ". Merci de me communiquer le prix.";
+
+    button.textContent = currentLanguage === "de"
+      ? "Preis anfragen"
+      : "Demander le prix";
+
+    button.href =
+      "https://api.whatsapp.com/send?phone=237659359179&text=" +
+      encodeURIComponent(message);
+  });
+}
+
+function changeLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-fr]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("deButton").classList.toggle("active", language === "de");
+
+  updateFilterLabels();
+  updateOrderButtons();
+}
+
+function filterProducts(category, clickedButton) {
+  document.querySelectorAll(".product").forEach(product => {
+    product.hidden =
+      category !== "all" && product.dataset.category !== category;
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  clickedButton.classList.add("active");
+}
+
+function updateFilterLabels() {
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.textContent = button.getAttribute("data-" + currentLanguage);
+  });
+}
+
+const browserLanguage = navigator.language || "fr";
+
+changeLanguage(
+  browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr"
+);
   
 </body>
 </html>
