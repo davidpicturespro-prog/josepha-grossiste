@@ -229,13 +229,40 @@ price.textContent=language==="de"?"Preis auf Anfrage":"Prix sur demande";
 });
 }
 
-function filterProducts(category,button){
-document.querySelectorAll(".product").forEach(product=>{
-product.hidden=category!=="all"&&product.dataset.category!==category;
-});
-document.querySelectorAll(".filter-btn").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
+
+let selectedCategory = "all";
+
+function applyProductFilters() {
+  const search = document.getElementById("productSearch").value
+    .toLowerCase()
+    .trim();
+
+  document.querySelectorAll(".product").forEach(product => {
+    const name = product.querySelector("h3").textContent.toLowerCase();
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.dataset.category === selectedCategory;
+
+    const matchesSearch = name.includes(search);
+
+    product.hidden = !(matchesCategory && matchesSearch);
+  });
 }
+
+function filterProducts(category,button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".filter-btn").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  applyProductFilters();
+}
+
+document.getElementById("productSearch").addEventListener("input", applyProductFilters);
+
 
 const browserLanguage=navigator.language||"fr";
 changeLanguage(browserLanguage.toLowerCase().startsWith("de")?"de":"fr");
