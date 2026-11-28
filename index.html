@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JOSEPHA GROSSISTE : Großhandel und Einzelhandel mit verschiedenen Produkten in Hamburg.">
+<meta name="description" content="JOSEPHA GROSSISTE : vente en gros et au détail. Großhandel und Einzelhandel in Hamburg.">
 <title>JOSEPHA GROSSISTE | Großhandel und Einzelhandel</title>
 
 <style>
@@ -29,8 +29,8 @@ header {
 }
 
 .logo {
-  width: 150px;
-  height: 150px;
+  width: 145px;
+  height: 145px;
   object-fit: contain;
   background: white;
   border-radius: 15px;
@@ -41,10 +41,6 @@ header {
 header h1 {
   color: #ffd45c;
   font-size: 30px;
-}
-
-header p {
-  margin-top: 8px;
 }
 
 .language {
@@ -106,7 +102,7 @@ nav a {
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 section {
@@ -127,6 +123,35 @@ section {
   max-width: 850px;
   margin: auto;
 }
+
+/* FILTRES DES CATEGORIES */
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  background: white;
+  color: #082b64;
+  border: 2px solid #082b64;
+  padding: 11px 17px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #082b64;
+  color: white;
+}
+
+/* GALERIE */
 
 .gallery {
   display: grid;
@@ -156,9 +181,8 @@ section {
   margin: 14px 5px 0;
 }
 
-.product .whatsapp {
-  margin-top: 12px;
-  padding: 10px 15px;
+.product[hidden] {
+  display: none;
 }
 
 .contact {
@@ -189,6 +213,11 @@ footer {
     display: inline-block;
     margin: 5px 8px;
   }
+
+  .filter-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
 }
 </style>
 </head>
@@ -196,10 +225,9 @@ footer {
 <body>
 
 <header>
-  <img
-    class="logo"
-    src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png"
-    alt="Logo JOSEPHA GROSSISTE">
+  <img class="logo"
+       src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png"
+       alt="Logo JOSEPHA GROSSISTE">
 
   <h1>JOSEPHA GROSSISTE</h1>
 
@@ -232,7 +260,9 @@ footer {
     Découvrez une grande variété de produits. Vente en gros et au détail, avec un service adapté à vos besoins.
   </p>
 
-  <a class="whatsapp main-whatsapp" href="https://wa.me/237659359179" target="_blank"
+  <a class="whatsapp"
+     href="https://wa.me/237659359179"
+     target="_blank"
      data-fr="Nous contacter sur WhatsApp"
      data-de="Kontaktieren Sie uns über WhatsApp">
     Nous contacter sur WhatsApp
@@ -253,121 +283,164 @@ footer {
 </section>
 
 <section id="articles">
-  <h2 class="section-title" data-fr="Découvrez nos articles" data-de="Entdecken Sie unsere Produkte">
+
+  <h2 class="section-title"
+      data-fr="Découvrez nos articles"
+      data-de="Entdecken Sie unsere Produkte">
     Découvrez nos articles
   </h2>
 
+  <div class="filters">
+
+    <button class="filter-btn active" data-category="all"
+            data-fr="Tous les produits" data-de="Alle Produkte"
+            onclick="filterProducts('all', this)">
+      Tous les produits
+    </button>
+
+    <button class="filter-btn" data-category="vetements"
+            data-fr="Vêtements" data-de="Kleidung"
+            onclick="filterProducts('vetements', this)">
+      Vêtements
+    </button>
+
+    <button class="filter-btn" data-category="vehicules"
+            data-fr="Véhicules" data-de="Fahrzeuge"
+            onclick="filterProducts('vehicules', this)">
+      Véhicules
+    </button>
+
+    <button class="filter-btn" data-category="electronique"
+            data-fr="Électronique" data-de="Elektronik"
+            onclick="filterProducts('electronique', this)">
+      Électronique
+    </button>
+
+    <button class="filter-btn" data-category="accessoires"
+            data-fr="Accessoires" data-de="Accessoires"
+            onclick="filterProducts('accessoires', this)">
+      Accessoires
+    </button>
+
+    <button class="filter-btn" data-category="divers"
+            data-fr="Divers" data-de="Verschiedenes"
+            onclick="filterProducts('divers', this)">
+      Divers
+    </button>
+
+  </div>
+
   <div class="gallery">
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0085.jpg" alt="Article 1">
       <h3>Article 01</h3>
       <a class="whatsapp order-btn" data-item="01" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0087.jpg" alt="Article 2">
       <h3>Article 02</h3>
       <a class="whatsapp order-btn" data-item="02" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0088.jpg" alt="Article 3">
       <h3>Article 03</h3>
       <a class="whatsapp order-btn" data-item="03" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0089.jpg" alt="Article 4">
       <h3>Article 04</h3>
       <a class="whatsapp order-btn" data-item="04" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0090.jpg" alt="Article 5">
       <h3>Article 05</h3>
       <a class="whatsapp order-btn" data-item="05" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0091.jpg" alt="Article 6">
       <h3>Article 06</h3>
       <a class="whatsapp order-btn" data-item="06" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0092.jpg" alt="Article 7">
       <h3>Article 07</h3>
       <a class="whatsapp order-btn" data-item="07" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0093.jpg" alt="Article 8">
       <h3>Article 08</h3>
       <a class="whatsapp order-btn" data-item="08" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0094.jpg" alt="Article 9">
       <h3>Article 09</h3>
       <a class="whatsapp order-btn" data-item="09" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0096.jpg" alt="Article 10">
       <h3>Article 10</h3>
       <a class="whatsapp order-btn" data-item="10" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0099.jpg" alt="Article 11">
       <h3>Article 11</h3>
       <a class="whatsapp order-btn" data-item="11" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0100.jpg" alt="Article 12">
       <h3>Article 12</h3>
       <a class="whatsapp order-btn" data-item="12" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0101.jpg" alt="Article 13">
       <h3>Article 13</h3>
       <a class="whatsapp order-btn" data-item="13" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0103.jpg" alt="Article 14">
       <h3>Article 14</h3>
       <a class="whatsapp order-btn" data-item="14" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0104.jpg" alt="Article 15">
       <h3>Article 15</h3>
       <a class="whatsapp order-btn" data-item="15" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0105.jpg" alt="Article 16">
       <h3>Article 16</h3>
       <a class="whatsapp order-btn" data-item="16" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0106.jpg" alt="Article 17">
       <h3>Article 17</h3>
       <a class="whatsapp order-btn" data-item="17" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0107.jpg" alt="Article 18">
       <h3>Article 18</h3>
       <a class="whatsapp order-btn" data-item="18" href="#" target="_blank">Commander</a>
     </div>
 
-    <div class="product">
+    <div class="product" data-category="divers">
       <img src="Saved%20Pictures/IMG-20261128-WA0108.jpg" alt="Article 19">
       <h3>Article 19</h3>
       <a class="whatsapp order-btn" data-item="19" href="#" target="_blank">Commander</a>
@@ -387,7 +460,7 @@ footer {
       Pour vos commandes et renseignements, contactez-nous directement.
     </p>
 
-    <a class="whatsapp main-whatsapp" href="https://wa.me/237659359179" target="_blank"
+    <a class="whatsapp" href="https://wa.me/237659359179" target="_blank"
        data-fr="Discuter sur WhatsApp"
        data-de="Über WhatsApp schreiben">
       Discuter sur WhatsApp
@@ -401,7 +474,10 @@ footer {
 </footer>
 
 <script>
+let currentLanguage = "fr";
+
 function changeLanguage(language) {
+  currentLanguage = language;
   document.documentElement.lang = language;
 
   document.querySelectorAll("[data-fr]").forEach(element => {
@@ -412,7 +488,7 @@ function changeLanguage(language) {
   document.getElementById("deButton").classList.toggle("active", language === "de");
 
   document.querySelectorAll(".order-btn").forEach(button => {
-    const number = button.getAttribute("data-item");
+    const number = button.dataset.item;
 
     if (language === "de") {
       button.textContent = "Anfragen";
@@ -424,9 +500,30 @@ function changeLanguage(language) {
         encodeURIComponent("Bonjour, je suis intéressé par l'article " + number + ". Merci de m'envoyer plus d'informations.");
     }
   });
+
+  updateFilterLabels();
 }
 
-const browserLanguage = navigator.language || navigator.userLanguage || "fr";
+function filterProducts(category, clickedButton) {
+  document.querySelectorAll(".product").forEach(product => {
+    const matches = category === "all" || product.dataset.category === category;
+    product.hidden = !matches;
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  clickedButton.classList.add("active");
+}
+
+function updateFilterLabels() {
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.textContent = button.getAttribute("data-" + currentLanguage);
+  });
+}
+
+const browserLanguage = navigator.language || "fr";
 const initialLanguage = browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr";
 
 changeLanguage(initialLanguage);
