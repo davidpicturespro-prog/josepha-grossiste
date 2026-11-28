@@ -2,359 +2,435 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JOSEPHA GROSSISTE : vente en gros et au détail de vêtements, accessoires, équipements et divers articles.">
-  <title>JOSEPHA GROSSISTE | Vente en gros et au détail</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JOSEPHA GROSSISTE : Großhandel und Einzelhandel mit verschiedenen Produkten in Hamburg.">
+<title>JOSEPHA GROSSISTE | Großhandel und Einzelhandel</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #202b3c;
-      line-height: 1.6;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #202b3c;
+  line-height: 1.6;
+}
 
-    header {
-      background: #082b64;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-    }
+header {
+  background: #082b64;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
 
-    .logo {
-      width: 150px;
-      height: 150px;
-      object-fit: contain;
-      background: white;
-      border-radius: 15px;
-      padding: 5px;
-      margin-bottom: 12px;
-    }
+.logo {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  background: white;
+  border-radius: 15px;
+  padding: 5px;
+  margin-bottom: 12px;
+}
 
-    header h1 {
-      color: #ffd45c;
-      font-size: 30px;
-    }
+header h1 {
+  color: #ffd45c;
+  font-size: 30px;
+}
 
-    header p {
-      margin-top: 8px;
-    }
+header p {
+  margin-top: 8px;
+}
 
-    nav {
-      background: #061d43;
-      padding: 13px;
-      text-align: center;
-    }
+.language {
+  margin-top: 15px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 12px;
-      font-weight: bold;
-    }
+.language button {
+  border: 2px solid #ffd45c;
+  background: transparent;
+  color: white;
+  padding: 9px 15px;
+  margin: 4px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
 
-    .hero {
-      background: linear-gradient(135deg, #0b3473, #1764ad);
-      color: white;
-      text-align: center;
-      padding: 65px 20px;
-    }
+.language button.active {
+  background: #ffd45c;
+  color: #082b64;
+}
 
-    .hero h2 {
-      font-size: 34px;
-      margin-bottom: 15px;
-    }
+nav {
+  background: #061d43;
+  padding: 13px;
+  text-align: center;
+}
 
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      font-size: 18px;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+}
 
-    .whatsapp {
-      display: inline-block;
-      background: #16b957;
-      color: white;
-      padding: 13px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      margin-top: 22px;
-    }
+.hero {
+  background: linear-gradient(135deg, #0b3473, #1764ad);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
 
-    section {
-      padding: 45px 18px;
-      max-width: 1200px;
-      margin: auto;
-    }
+.hero h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
 
-    .section-title {
-      text-align: center;
-      color: #082b64;
-      font-size: 28px;
-      margin-bottom: 25px;
-    }
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  font-size: 18px;
+}
 
-    .about {
-      text-align: center;
-      max-width: 850px;
-      margin: auto;
-    }
+.whatsapp {
+  display: inline-block;
+  background: #16b957;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 22px;
+}
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
+section {
+  padding: 45px 18px;
+  max-width: 1200px;
+  margin: auto;
+}
 
-    .product {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.09);
-      text-align: center;
-      padding-bottom: 18px;
-    }
+.section-title {
+  text-align: center;
+  color: #082b64;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
 
-    .product img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #e8edf5;
-    }
+.about {
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
 
-    .product h3 {
-      color: #082b64;
-      margin: 14px 5px 0;
-    }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
 
-    .product .whatsapp {
-      margin-top: 12px;
-      padding: 10px 15px;
-    }
+.product {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.09);
+  text-align: center;
+  padding-bottom: 18px;
+}
 
-    .contact {
-      background: #e8eef8;
-      text-align: center;
-      border-radius: 12px;
-    }
+.product img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background: #e8edf5;
+}
 
-    footer {
-      background: #061d43;
-      color: white;
-      text-align: center;
-      padding: 22px 12px;
-      margin-top: 25px;
-    }
+.product h3 {
+  color: #082b64;
+  margin: 14px 5px 0;
+}
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 24px;
-      }
+.product .whatsapp {
+  margin-top: 12px;
+  padding: 10px 15px;
+}
 
-      .hero h2 {
-        font-size: 27px;
-      }
+.contact {
+  background: #e8eef8;
+  text-align: center;
+  border-radius: 12px;
+  padding: 30px 15px;
+}
 
-      nav a {
-        display: inline-block;
-        margin: 5px 8px;
-      }
-    }
-  </style>
+footer {
+  background: #061d43;
+  color: white;
+  text-align: center;
+  padding: 22px 12px;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 5px 8px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <img
-      class="logo"
-      src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png"
-      alt="Logo JOSEPHA GROSSISTE"
-    >
-    <h1>JOSEPHA GROSSISTE</h1>
-    <p>Votre partenaire commercial pour tous vos achats</p>
-  </header>
+<header>
+  <img
+    class="logo"
+    src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png"
+    alt="Logo JOSEPHA GROSSISTE">
 
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#articles">Nos articles</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <h1>JOSEPHA GROSSISTE</h1>
 
-  <div class="hero" id="accueil">
-    <h2>Bienvenue chez JOSEPHA GROSSISTE</h2>
-    <p>
-      Découvrez une grande variété de produits.
-      Vente en gros et au détail, avec un service adapté à vos besoins.
+  <p data-fr="Votre partenaire commercial pour tous vos achats"
+     data-de="Ihr Handelspartner für Ihre Einkäufe">
+    Votre partenaire commercial pour tous vos achats
+  </p>
+
+  <div class="language">
+    <button id="frButton" onclick="changeLanguage('fr')">🇫🇷 Français</button>
+    <button id="deButton" onclick="changeLanguage('de')">🇩🇪 Deutsch</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#accueil" data-fr="Accueil" data-de="Startseite">Accueil</a>
+  <a href="#apropos" data-fr="À propos" data-de="Über uns">À propos</a>
+  <a href="#articles" data-fr="Nos articles" data-de="Unsere Produkte">Nos articles</a>
+  <a href="#contact" data-fr="Contact" data-de="Kontakt">Contact</a>
+</nav>
+
+<div class="hero" id="accueil">
+  <h2 data-fr="Bienvenue chez JOSEPHA GROSSISTE"
+      data-de="Willkommen bei JOSEPHA GROSSISTE">
+    Bienvenue chez JOSEPHA GROSSISTE
+  </h2>
+
+  <p data-fr="Découvrez une grande variété de produits. Vente en gros et au détail, avec un service adapté à vos besoins."
+     data-de="Entdecken Sie eine große Auswahl an Produkten. Großhandel und Einzelhandel mit einem Service, der auf Ihre Bedürfnisse abgestimmt ist.">
+    Découvrez une grande variété de produits. Vente en gros et au détail, avec un service adapté à vos besoins.
+  </p>
+
+  <a class="whatsapp main-whatsapp" href="https://wa.me/237659359179" target="_blank"
+     data-fr="Nous contacter sur WhatsApp"
+     data-de="Kontaktieren Sie uns über WhatsApp">
+    Nous contacter sur WhatsApp
+  </a>
+</div>
+
+<section id="apropos">
+  <h2 class="section-title" data-fr="À propos de nous" data-de="Über uns">
+    À propos de nous
+  </h2>
+
+  <div class="about">
+    <p data-fr="JOSEPHA GROSSISTE propose différents articles et produits pour les particuliers et les professionnels. Nous proposons la vente en gros et au détail. Contactez-nous pour découvrir nos produits et obtenir davantage d'informations."
+       data-de="JOSEPHA GROSSISTE bietet verschiedene Artikel und Produkte für Privat- und Geschäftskunden an. Wir verkaufen sowohl im Großhandel als auch im Einzelhandel. Kontaktieren Sie uns, um unsere Produkte kennenzulernen und weitere Informationen zu erhalten.">
+      JOSEPHA GROSSISTE propose différents articles et produits pour les particuliers et les professionnels. Nous proposons la vente en gros et au détail. Contactez-nous pour découvrir nos produits et obtenir davantage d'informations.
     </p>
-    <a class="whatsapp"
-       href="https://wa.me/237659359179?text=Bonjour%20JOSEPHA%20GROSSISTE%2C%20je%20souhaite%20avoir%20des%20informations."
-       target="_blank">
-      Nous contacter sur WhatsApp
+  </div>
+</section>
+
+<section id="articles">
+  <h2 class="section-title" data-fr="Découvrez nos articles" data-de="Entdecken Sie unsere Produkte">
+    Découvrez nos articles
+  </h2>
+
+  <div class="gallery">
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0085.jpg" alt="Article 1">
+      <h3>Article 01</h3>
+      <a class="whatsapp order-btn" data-item="01" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0087.jpg" alt="Article 2">
+      <h3>Article 02</h3>
+      <a class="whatsapp order-btn" data-item="02" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0088.jpg" alt="Article 3">
+      <h3>Article 03</h3>
+      <a class="whatsapp order-btn" data-item="03" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0089.jpg" alt="Article 4">
+      <h3>Article 04</h3>
+      <a class="whatsapp order-btn" data-item="04" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0090.jpg" alt="Article 5">
+      <h3>Article 05</h3>
+      <a class="whatsapp order-btn" data-item="05" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0091.jpg" alt="Article 6">
+      <h3>Article 06</h3>
+      <a class="whatsapp order-btn" data-item="06" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0092.jpg" alt="Article 7">
+      <h3>Article 07</h3>
+      <a class="whatsapp order-btn" data-item="07" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0093.jpg" alt="Article 8">
+      <h3>Article 08</h3>
+      <a class="whatsapp order-btn" data-item="08" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0094.jpg" alt="Article 9">
+      <h3>Article 09</h3>
+      <a class="whatsapp order-btn" data-item="09" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0096.jpg" alt="Article 10">
+      <h3>Article 10</h3>
+      <a class="whatsapp order-btn" data-item="10" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0099.jpg" alt="Article 11">
+      <h3>Article 11</h3>
+      <a class="whatsapp order-btn" data-item="11" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0100.jpg" alt="Article 12">
+      <h3>Article 12</h3>
+      <a class="whatsapp order-btn" data-item="12" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0101.jpg" alt="Article 13">
+      <h3>Article 13</h3>
+      <a class="whatsapp order-btn" data-item="13" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0103.jpg" alt="Article 14">
+      <h3>Article 14</h3>
+      <a class="whatsapp order-btn" data-item="14" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0104.jpg" alt="Article 15">
+      <h3>Article 15</h3>
+      <a class="whatsapp order-btn" data-item="15" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0105.jpg" alt="Article 16">
+      <h3>Article 16</h3>
+      <a class="whatsapp order-btn" data-item="16" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0106.jpg" alt="Article 17">
+      <h3>Article 17</h3>
+      <a class="whatsapp order-btn" data-item="17" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0107.jpg" alt="Article 18">
+      <h3>Article 18</h3>
+      <a class="whatsapp order-btn" data-item="18" href="#" target="_blank">Commander</a>
+    </div>
+
+    <div class="product">
+      <img src="Saved%20Pictures/IMG-20261128-WA0108.jpg" alt="Article 19">
+      <h3>Article 19</h3>
+      <a class="whatsapp order-btn" data-item="19" href="#" target="_blank">Commander</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2 class="section-title" data-fr="Contactez-nous" data-de="Kontaktieren Sie uns">
+      Contactez-nous
+    </h2>
+
+    <p data-fr="Pour vos commandes et renseignements, contactez-nous directement."
+       data-de="Für Bestellungen und Informationen kontaktieren Sie uns direkt.">
+      Pour vos commandes et renseignements, contactez-nous directement.
+    </p>
+
+    <a class="whatsapp main-whatsapp" href="https://wa.me/237659359179" target="_blank"
+       data-fr="Discuter sur WhatsApp"
+       data-de="Über WhatsApp schreiben">
+      Discuter sur WhatsApp
     </a>
   </div>
+</section>
 
-  <section id="apropos">
-    <h2 class="section-title">À propos de nous</h2>
-    <div class="about">
-      <p>
-        JOSEPHA GROSSISTE propose différents articles et produits
-        pour les particuliers et les professionnels.
-        Nous proposons la vente en gros et au détail.
-        Contactez-nous pour découvrir nos produits et obtenir
-        davantage d'informations.
-      </p>
-    </div>
-  </section>
+<footer>
+  <p>© 2026 JOSEPHA GROSSISTE - <span data-fr="Tous droits réservés." data-de="Alle Rechte vorbehalten.">Tous droits réservés.</span></p>
+  <p data-fr="Vente en gros et au détail" data-de="Großhandel und Einzelhandel">Vente en gros et au détail</p>
+</footer>
 
-  <section id="articles">
-    <h2 class="section-title">Découvrez nos articles</h2>
+<script>
+function changeLanguage(language) {
+  document.documentElement.lang = language;
 
-    <div class="gallery">
+  document.querySelectorAll("[data-fr]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
 
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0085.jpg" alt="Article 1">
-        <h3>Article 01</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2001." target="_blank">Commander</a>
-      </div>
+  document.getElementById("frButton").classList.toggle("active", language === "fr");
+  document.getElementById("deButton").classList.toggle("active", language === "de");
 
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0087.jpg" alt="Article 2">
-        <h3>Article 02</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2002." target="_blank">Commander</a>
-      </div>
+  document.querySelectorAll(".order-btn").forEach(button => {
+    const number = button.getAttribute("data-item");
 
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0088.jpg" alt="Article 3">
-        <h3>Article 03</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2003." target="_blank">Commander</a>
-      </div>
+    if (language === "de") {
+      button.textContent = "Anfragen";
+      button.href = "https://wa.me/237659359179?text=" +
+        encodeURIComponent("Guten Tag, ich interessiere mich für Produkt " + number + ". Bitte senden Sie mir weitere Informationen.");
+    } else {
+      button.textContent = "Commander";
+      button.href = "https://wa.me/237659359179?text=" +
+        encodeURIComponent("Bonjour, je suis intéressé par l'article " + number + ". Merci de m'envoyer plus d'informations.");
+    }
+  });
+}
 
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0089.jpg" alt="Article 4">
-        <h3>Article 04</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2004." target="_blank">Commander</a>
-      </div>
+const browserLanguage = navigator.language || navigator.userLanguage || "fr";
+const initialLanguage = browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr";
 
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0090.jpg" alt="Article 5">
-        <h3>Article 05</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2005." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0091.jpg" alt="Article 6">
-        <h3>Article 06</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2006." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0092.jpg" alt="Article 7">
-        <h3>Article 07</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2007." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0093.jpg" alt="Article 8">
-        <h3>Article 08</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2008." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0094.jpg" alt="Article 9">
-        <h3>Article 09</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2009." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0096.jpg" alt="Article 10">
-        <h3>Article 10</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2010." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0099.jpg" alt="Article 11">
-        <h3>Article 11</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2011." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0100.jpg" alt="Article 12">
-        <h3>Article 12</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2012." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0101.jpg" alt="Article 13">
-        <h3>Article 13</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2013." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0103.jpg" alt="Article 14">
-        <h3>Article 14</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2014." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0104.jpg" alt="Article 15">
-        <h3>Article 15</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2015." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0105.jpg" alt="Article 16">
-        <h3>Article 16</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2016." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0106.jpg" alt="Article 17">
-        <h3>Article 17</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2017." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0107.jpg" alt="Article 18">
-        <h3>Article 18</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2018." target="_blank">Commander</a>
-      </div>
-
-      <div class="product">
-        <img src="Saved%20Pictures/IMG-20261128-WA0108.jpg" alt="Article 19">
-        <h3>Article 19</h3>
-        <a class="whatsapp" href="https://wa.me/237659359179?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20l'article%2019." target="_blank">Commander</a>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact">
-      <h2 class="section-title">Contactez-nous</h2>
-      <p>Pour vos commandes et renseignements, contactez-nous directement.</p>
-      <a class="whatsapp"
-         href="https://wa.me/237659359179"
-         target="_blank">
-        Discuter sur WhatsApp
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <p>© 2026 JOSEPHA GROSSISTE - Tous droits réservés.</p>
-    <p>Vente en gros et au détail</p>
-  </footer>
+changeLanguage(initialLanguage);
+</script>
 
 </body>
 </html>
