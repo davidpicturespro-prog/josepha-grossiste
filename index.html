@@ -527,6 +527,80 @@ const browserLanguage = navigator.language || "fr";
 const initialLanguage = browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr";
 
 changeLanguage(initialLanguage);
+
+<script>
+let currentLanguage = "fr";
+
+function updateOrderButtons() {
+  document.querySelectorAll(".order-btn").forEach(button => {
+    const number = button.dataset.item;
+    let message;
+
+    if (currentLanguage === "de") {
+      button.textContent = "Preis anfragen";
+      message = "Guten Tag, ich interessiere mich für Artikel " +
+        number +
+        ". Bitte teilen Sie mir den Preis für Großhandel und Einzelhandel sowie die Verfügbarkeit mit.";
+    } else {
+      button.textContent = "Demander le prix";
+      message = "Bonjour, je souhaite connaître le prix de l'article " +
+        number +
+        ". Pouvez-vous m'indiquer le prix en gros et au détail ainsi que sa disponibilité ?";
+    }
+
+    button.href = "https://wa.me/237659359179?text=" +
+      encodeURIComponent(message);
+  });
+}
+
+function changeLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-fr]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + language);
+  });
+
+  document.getElementById("frButton").classList.toggle(
+    "active", language === "fr"
+  );
+
+  document.getElementById("deButton").classList.toggle(
+    "active", language === "de"
+  );
+
+  updateFilterLabels();
+  updateOrderButtons();
+}
+
+function filterProducts(category, clickedButton) {
+  document.querySelectorAll(".product").forEach(product => {
+    const matches =
+      category === "all" ||
+      product.dataset.category === category;
+
+    product.hidden = !matches;
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  clickedButton.classList.add("active");
+}
+
+function updateFilterLabels() {
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.textContent =
+      button.getAttribute("data-" + currentLanguage);
+  });
+}
+
+const browserLanguage = navigator.language || "fr";
+const initialLanguage =
+  browserLanguage.toLowerCase().startsWith("de") ? "de" : "fr";
+
+changeLanguage(initialLanguage);
 </script>
 
 </body>
