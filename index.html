@@ -4,145 +4,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="JOSEPHA GROSSISTE : vêtements, véhicules, chaussures et accessoires à Hambourg.">
-<title>JOSEPHA GROSSISTE</title>
+<title>JOSEPHA GROSSISTE | Vente en gros et détail</title>
+<meta name="description" content="JOSEPHA GROSSISTE : vêtements, véhicules, accessoires et divers à Hambourg. Vente en gros et détail.">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
-header{background:#082b64;color:white;text-align:center;padding:25px 15px}
-.logo{width:145px;height:145px;object-fit:contain;background:white;border-radius:15px;padding:5px;margin-bottom:12px}
-header h1{color:#ffd45c;font-size:30px}
-.language{margin-top:15px}
-.language button{border:2px solid #ffd45c;background:transparent;color:white;padding:9px 15px;margin:4px;border-radius:7px;cursor:pointer;font-weight:bold}
-.language button.active{background:#ffd45c;color:#082b64}
-nav{background:#061d43;padding:13px;text-align:center}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222;line-height:1.6}
+header{background:#082b64;color:white;padding:18px;text-align:center}
+.logo{max-width:130px;max-height:100px;object-fit:contain;margin-bottom:8px}
+header h1{font-size:27px}
+nav{background:#061d43;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
 nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#0b3473,#1764ad);color:white;text-align:center;padding:65px 20px}
-.hero h2{font-size:34px;margin-bottom:15px}
-.hero p{max-width:650px;margin:auto;font-size:18px}
-.whatsapp{display:inline-block;background:#16b957;color:white;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:45px 18px;max-width:1200px;margin:auto}
-.section-title{text-align:center;color:#082b64;font-size:28px;margin-bottom:25px}
-.about{text-align:center;max-width:850px;margin:auto}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.filter-btn{background:white;color:#082b64;border:2px solid #082b64;padding:11px 17px;border-radius:25px;font-weight:bold;cursor:pointer}
-.filter-btn.active,.filter-btn:hover{background:#082b64;color:white}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.09);text-align:center;padding-bottom:18px}
-.product img{width:100%;height:230px;object-fit:cover;display:block;background:#e8edf5}
-.product h3{color:#082b64;margin:14px 5px 0}
-.price{color:#68758a;font-weight:bold;margin-top:5px}
-.product[hidden]{display:none}
-.contact{background:#e8eef8;text-align:center;border-radius:12px;padding:30px 15px}
-footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin-top:25px}
-@media(max-width:600px){header h1{font-size:24px}.hero h2{font-size:27px}nav a{display:inline-block;margin:5px 8px}.filter-btn{padding:9px 12px;font-size:13px}}
-
-.new-badge {
-  display: inline-block;
-  background: #d4a017;
-  color: #082b64;
-  font-weight: bold;
-  padding: 7px 13px;
-  border-radius: 6px;
-  font-size: 12px;
-  margin: 8px 0;
+.lang{margin:12px}
+.lang button{padding:9px 15px;border:0;border-radius:6px;cursor:pointer;margin:4px}
+.hero{background:linear-gradient(120deg,#082b64,#174c91);color:white;text-align:center;padding:55px 20px}
+.hero h2{font-size:32px;margin-bottom:12px}
+.hero p{font-size:17px}
+.whatsapp{display:inline-block;background:#20b85a;color:white;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+section{padding:40px 18px;max-width:1200px;margin:auto}
+section h2{text-align:center;color:#082b64;margin-bottom:25px}
+.search{max-width:550px;margin:0 auto 22px}
+.search input{width:100%;padding:15px;border:2px solid #082b64;border-radius:10px;font-size:16px}
+.filters{text-align:center;margin-bottom:25px}
+.filter-btn{padding:10px 16px;border:0;border-radius:7px;margin:5px;background:#ddd;cursor:pointer}
+.filter-btn.active{background:#082b64;color:white}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{background:white;border-radius:12px;padding:13px;box-shadow:0 3px 12px #00000012;text-align:center;overflow:hidden}
+.product img{width:100%;height:220px;object-fit:contain;display:block;background:#fafafa}
+.product h3{margin:10px 0;color:#082b64}
+.price{font-weight:bold;color:#555}
+.new-badge,.promo-badge{display:inline-block;color:white;font-size:12px;font-weight:bold;padding:7px 12px;border-radius:6px;margin:8px 4px}
+.new-badge{background:#d4a017;color:#082b64}
+.promo-badge{background:#e53935}
+.order-btn{width:100%;margin-top:12px}
+.more{background:#fff3d5;text-align:center;border-radius:12px;padding:25px;margin-top:30px}
+.about{text-align:center}
+.contact{text-align:center;background:#e9eef7;border-radius:12px}
+footer{background:#061d43;color:white;text-align:center;padding:25px}
+.hidden{display:none}
+@media(max-width:600px){
+header h1{font-size:22px}
+.hero h2{font-size:25px}
+nav a{display:inline-block;margin:5px;font-size:14px}
 }
-
 </style>
 </head>
+
 <body>
 
 <header>
-<img class="logo" src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png" alt="Logo JOSEPHA GROSSISTE">
+<img class="logo" src="Saved%20Pictures/Logo%20commercial%20Josepha%20Grossiste%20polyvalent.png" alt="Logo Josepha Grossiste">
 <h1>JOSEPHA GROSSISTE</h1>
-<p data-fr="Votre partenaire commercial pour tous vos achats" data-de="Ihr Handelspartner für Ihre Einkäufe">Votre partenaire commercial pour tous vos achats</p>
-<div class="language">
-<button id="frButton" onclick="changeLanguage('fr')">🇫🇷 Français</button>
-<button id="deButton" onclick="changeLanguage('de')">🇩🇪 Deutsch</button>
+<p>Vente en gros et détail</p>
+<div class="lang">
+<button onclick="changeLanguage('fr')">🇫🇷 Français</button>
+<button onclick="changeLanguage('de')">🇩🇪 Deutsch</button>
 </div>
 </header>
 
 <nav>
 <a href="#accueil" data-fr="Accueil" data-de="Startseite">Accueil</a>
 <a href="#apropos" data-fr="À propos" data-de="Über uns">À propos</a>
-<a href="#articles" data-fr="Nos articles" data-de="Unsere Produkte">Nos articles</a>
+<a href="#articles" data-fr="Nos articles" data-de="Unsere Artikel">Nos articles</a>
 <a href="#contact" data-fr="Contact" data-de="Kontakt">Contact</a>
 </nav>
 
 <div class="hero" id="accueil">
-<h2 data-fr="Bienvenue chez JOSEPHA GROSSISTE" data-de="Willkommen bei JOSEPHA GROSSISTE">Bienvenue chez JOSEPHA GROSSISTE</h2>
-<p data-fr="Découvrez notre sélection de produits. Vente en gros et au détail à Hambourg." data-de="Entdecken Sie unsere Produktauswahl. Groß- und Einzelhandel in Hamburg.">Découvrez notre sélection de produits. Vente en gros et au détail à Hambourg.</p>
-<a class="whatsapp" href="https://api.whatsapp.com/send?phone=237659359179" target="_blank" rel="noopener" data-fr="Nous contacter sur WhatsApp" data-de="Kontaktieren Sie uns über WhatsApp">Nous contacter sur WhatsApp</a>
+<h2 data-fr="Tout ce dont vous avez besoin, au même endroit !" data-de="Alles, was Sie brauchen, an einem Ort!">Tout ce dont vous avez besoin, au même endroit !</h2>
+<p data-fr="Vêtements, voitures, motos, radios, accessoires et divers." data-de="Kleidung, Autos, Motorräder, Radios, Accessoires und vieles mehr.">Vêtements, voitures, motos, radios, accessoires et divers.</p>
+<p data-fr="Vente en gros et détail à Hambourg, Allemagne." data-de="Groß- und Einzelhandel in Hamburg, Deutschland.">Vente en gros et détail à Hambourg, Allemagne.</p>
+<a class="whatsapp" href="https://wa.me/237659359179" target="_blank" rel="noopener" data-fr="Nous contacter sur WhatsApp" data-de="Kontakt über WhatsApp">Nous contacter sur WhatsApp</a>
 </div>
 
-<section id="apropos">
-<h2 class="section-title" data-fr="À propos de nous" data-de="Über uns">À propos de nous</h2>
-<div class="about">
-<p data-fr="JOSEPHA GROSSISTE propose une variété de produits pour les particuliers et les professionnels. Vente en gros et au détail. Contactez-nous pour vos commandes et renseignements." data-de="JOSEPHA GROSSISTE bietet eine große Auswahl an Produkten für Privat- und Geschäftskunden. Groß- und Einzelhandel. Kontaktieren Sie uns für Bestellungen und Informationen.">JOSEPHA GROSSISTE propose une variété de produits pour les particuliers et les professionnels. Vente en gros et au détail. Contactez-nous pour vos commandes et renseignements.</p>
-</div>
+<section id="apropos" class="about">
+<h2 data-fr="À propos de nous" data-de="Über uns">À propos de nous</h2>
+<p data-fr="JOSEPHA GROSSISTE vous propose une grande variété de produits : vêtements, chaussures, véhicules, accessoires et articles divers. Nous proposons la vente en gros et au détail." data-de="JOSEPHA GROSSISTE bietet Ihnen eine große Auswahl an Produkten: Kleidung, Schuhe, Fahrzeuge, Accessoires und vieles mehr. Groß- und Einzelhandel.">JOSEPHA GROSSISTE vous propose une grande variété de produits : vêtements, chaussures, véhicules, accessoires et articles divers. Nous proposons la vente en gros et au détail.</p>
 </section>
 
 <section id="articles">
-<h2 class="section-title" data-fr="Notre catalogue de produits" data-de="Unser Produktkatalog">Notre catalogue de produits</h2>
+<h2 data-fr="🔥 Nos articles et promotions" data-de="🔥 Unsere Artikel und Angebote">🔥 Nos articles et promotions</h2>
 
-<div style="max-width:550px;margin:0 auto 25px;">
-  <input
-    type="search"
-    id="productSearch"
-    placeholder="🔎 Rechercher un produit..."
-    data-fr-placeholder="🔎 Rechercher un produit..."
-    data-de-placeholder="🔎 Produkt suchen..."
-    style="width:100%;padding:15px;border:2px solid #082b64;border-radius:10px;font-size:16px;">
+<div class="search">
+<input type="search" id="productSearch" placeholder="🔎 Rechercher un produit..." data-fr-placeholder="🔎 Rechercher un produit..." data-de-placeholder="🔎 Produkt suchen...">
 </div>
 
 <div class="filters">
-<button class="filter-btn active" data-fr="Tous les produits" data-de="Alle Produkte" onclick="filterProducts('all',this)">Tous les produits</button>
-<button class="filter-btn" data-fr="Vêtements" data-de="Kleidung" onclick="filterProducts('vetements',this)">Vêtements</button>
-<button class="filter-btn" data-fr="Véhicules" data-de="Fahrzeuge" onclick="filterProducts('vehicules',this)">Véhicules</button>
-<button class="filter-btn" data-fr="Accessoires" data-de="Accessoires" onclick="filterProducts('accessoires',this)">Accessoires</button>
+<button class="filter-btn active" onclick="filterProducts('all',this)" data-fr="Tous les produits" data-de="Alle Produkte">Tous les produits</button>
+<button class="filter-btn" onclick="filterProducts('vetements',this)" data-fr="Vêtements" data-de="Kleidung">Vêtements</button>
+<button class="filter-btn" onclick="filterProducts('vehicules',this)" data-fr="Véhicules" data-de="Fahrzeuge">Véhicules</button>
+<button class="filter-btn" onclick="filterProducts('accessoires',this)" data-fr="Accessoires" data-de="Accessoires">Accessoires</button>
 </div>
 
-<div class="gallery" id="gallery"></div>
+<div id="gallery"></div>
+
+<div class="more">
+<h3 data-fr="Vous cherchez d'autres produits ?" data-de="Suchen Sie weitere Produkte?">Vous cherchez d'autres produits ?</h3>
+<p data-fr="Nous avons également d'autres articles disponibles en dehors de ce catalogue. Contactez-nous pour découvrir nos autres produits." data-de="Wir haben auch weitere Artikel außerhalb dieses Katalogs. Kontaktieren Sie uns, um mehr zu erfahren.">Nous avons également d'autres articles disponibles en dehors de ce catalogue. Contactez-nous pour découvrir nos autres produits.</p>
+<a class="whatsapp" href="https://wa.me/237659359179" target="_blank" rel="noopener" data-fr="Demander les autres produits" data-de="Weitere Produkte anfragen">Demander les autres produits</a>
+</div>
 </section>
 
-<section id="contact">
-<div class="contact">
-<h2 class="section-title" data-fr="Contactez-nous" data-de="Kontaktieren Sie uns">Contactez-nous</h2>
-<p data-fr="Pour vos commandes et renseignements, contactez-nous directement." data-de="Für Bestellungen und Informationen kontaktieren Sie uns direkt.">Pour vos commandes et renseignements, contactez-nous directement.</p>
-<a class="whatsapp" href="https://api.whatsapp.com/send?phone=237659359179" target="_blank" rel="noopener" data-fr="Discuter sur WhatsApp" data-de="Über WhatsApp schreiben">Discuter sur WhatsApp</a>
-</div>
+<section id="contact" class="contact">
+<h2 data-fr="Contactez-nous" data-de="Kontaktieren Sie uns">Contactez-nous</h2>
+<p>📍 Hamburg, Allemagne</p>
+<p>📱 WhatsApp : +237 659 359 179</p>
+<a class="whatsapp" href="https://wa.me/237659359179" target="_blank" rel="noopener">WhatsApp</a>
 </section>
 
 <footer>
-<p>© 2026 JOSEPHA GROSSISTE - <span data-fr="Tous droits réservés." data-de="Alle Rechte vorbehalten.">Tous droits réservés.</span></p>
-<p data-fr="Vente en gros et au détail" data-de="Groß- und Einzelhandel">Vente en gros et au détail</p>
+<p>© 2026 JOSEPHA GROSSISTE - Tous droits réservés.</p>
 </footer>
 
 <script>
 const products = [
-{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true},
-{image:"IMG-20261128-WA0087.jpg",name:"Voiture",category:"vehicules"isNew:true},
-{image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements"isNew:true},
-{image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires"},
-{image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires"isNew:true},
-{image:"IMG-20261128-WA0091.jpg",name:"Perruque",category:"accessoires"},
-{image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires"},
+{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true,onSale:true},
+{image:"IMG-20261128-WA0087.jpg",name:"Voiture",category:"vehicules"},
+{image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements",onSale:true},
+{image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires",onSale:true},
+{image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires",onSale:true},
+{image:"IMG-20261128-WA0091.jpg",name:"Perruque",category:"accessoires",onSale:true},
+{image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires",isNew:true},
 {image:"IMG-20261128-WA0093.jpg",name:"Voiture",category:"vehicules"},
 {image:"IMG-20261128-WA0094.jpg",name:"Talons",category:"accessoires"},
-{image:"IMG-20261128-WA0096.jpg",name:"Cagoule",category:"vetements"isNew:true},
-{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements"isNew:true},
+{image:"IMG-20261128-WA0096.jpg",name:"Cagoule",category:"vetements"},
+{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements",isNew:true,onSale:true},
 {image:"IMG-20261128-WA0100.jpg",name:"Talons",category:"accessoires"},
-{image:"IMG-20261128-WA0101.jpg",name:"Short",category:"vetements"isNew:true},
+{image:"IMG-20261128-WA0101.jpg",name:"Short",category:"vetements"},
 {image:"IMG-20261128-WA0103.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0104.jpg",name:"Talons",category:"accessoires"isNew:true},
+{image:"IMG-20261128-WA0104.jpg",name:"Talons",category:"accessoires"},
 {image:"IMG-20261128-WA0105.jpg",name:"Robe",category:"vetements"},
-{image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements"},
-{image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires"},
-{image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires"isNew:true}
+{image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements",onSale:true},
+{image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires",isNew:true,onSale:true},
+{image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires",onSale:true}
 ];
 
 const gallery=document.getElementById("gallery");
-
 
 products.forEach((product,index)=>{
   const number=String(index+1).padStart(2,"0");
@@ -150,17 +146,27 @@ products.forEach((product,index)=>{
   card.className="product";
   card.dataset.category=product.category;
 
+  if(product.isNew){
+    const badge=document.createElement("span");
+    badge.className="new-badge";
+    badge.textContent="NOUVEAU";
+    card.appendChild(badge);
+  }
+
+  if(product.onSale){
+    const badge=document.createElement("span");
+    badge.className="promo-badge";
+    badge.textContent="🔥 PROMOTION";
+    card.appendChild(badge);
+  }
+
   const photo=document.createElement("img");
   photo.src="Saved%20Pictures/"+product.image;
   photo.alt=product.name;
-
-  // Badge NOUVEAU
-  if(product.isNew){
-    const badge=document.createElement("span");
-    badge.textContent="NOUVEAU";
-    badge.className="new-badge";
-    card.appendChild(badge);
-  }
+  photo.onerror=function(){
+    this.alt="Photo indisponible";
+    this.style.background="#eeeeee";
+  };
 
   const title=document.createElement("h3");
   title.textContent=product.name;
@@ -171,75 +177,75 @@ products.forEach((product,index)=>{
 
   const link=document.createElement("a");
   link.className="whatsapp order-btn";
-  link.textContent="Commander sur WhatsApp";
+  link.href="https://wa.me/237659359179?text="+encodeURIComponent(
+    "Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité."
+  );
   link.target="_blank";
   link.rel="noopener";
-  link.dataset.messageFr="Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité.";
-  link.dataset.messageDe="Guten Tag, ich möchte "+product.name+" (Artikel "+number+") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
+  link.textContent="Commander sur WhatsApp";
 
   card.append(photo,title,price,link);
   gallery.appendChild(card);
 });
 
+let selectedCategory="all";
 
-function changeLanguage(language){
-document.documentElement.lang=language;
+function applyProductFilters(){
+  const search=document.getElementById("productSearch").value.toLowerCase().trim();
 
-document.querySelectorAll("[data-fr]").forEach(element=>{
-element.textContent=element.getAttribute("data-"+language);
-});
-
-document.getElementById("frButton").classList.toggle("active",language==="fr");
-document.getElementById("deButton").classList.toggle("active",language==="de");
-
-document.querySelectorAll(".order-btn").forEach(link=>{
-link.textContent=language==="de"?"Über WhatsApp bestellen":"Commander sur WhatsApp";
-const message=language==="de"?link.dataset.messageDe:link.dataset.messageFr;
-link.href="https://api.whatsapp.com/send?phone=237659359179&text="+encodeURIComponent(message);
-});
-
-document.querySelectorAll(".price").forEach(price=>{
-price.textContent=language==="de"?"Preis auf Anfrage":"Prix sur demande";
-});
-}
-
-
-let selectedCategory = "all";
-
-function applyProductFilters() {
-  const search = document.getElementById("productSearch").value
-    .toLowerCase()
-    .trim();
-
-  document.querySelectorAll(".product").forEach(product => {
-    const name = product.querySelector("h3").textContent.toLowerCase();
-
-    const matchesCategory =
-      selectedCategory === "all" ||
-      product.dataset.category === selectedCategory;
-
-    const matchesSearch = name.includes(search);
-
-    product.hidden = !(matchesCategory && matchesSearch);
+  document.querySelectorAll(".product").forEach(product=>{
+    const name=product.querySelector("h3").textContent.toLowerCase();
+    const matchesCategory=selectedCategory==="all" || product.dataset.category===selectedCategory;
+    const matchesSearch=name.includes(search);
+    product.hidden=!(matchesCategory && matchesSearch);
   });
 }
 
-function filterProducts(category,button) {
-  selectedCategory = category;
-
-  document.querySelectorAll(".filter-btn").forEach(item => {
-    item.classList.remove("active");
-  });
-
+function filterProducts(category,button){
+  selectedCategory=category;
+  document.querySelectorAll(".filter-btn").forEach(item=>item.classList.remove("active"));
   button.classList.add("active");
   applyProductFilters();
 }
 
-document.getElementById("productSearch").addEventListener("input", applyProductFilters);
+document.getElementById("productSearch").addEventListener("input",applyProductFilters);
 
+function changeLanguage(language){
+  document.documentElement.lang=language;
 
-const browserLanguage=navigator.language||"fr";
-changeLanguage(browserLanguage.toLowerCase().startsWith("de")?"de":"fr");
+  document.querySelectorAll("[data-fr]").forEach(element=>{
+    element.textContent=element.getAttribute("data-"+language);
+  });
+
+  const search=document.getElementById("productSearch");
+  search.placeholder=search.getAttribute("data-"+language+"-placeholder");
+
+  document.querySelectorAll(".order-btn").forEach((button,index)=>{
+    button.textContent=language==="fr"?"Commander sur WhatsApp":"Über WhatsApp bestellen";
+    const product=products[index];
+    const number=String(index+1).padStart(2,"0");
+    const message=language==="fr"
+      ?"Bonjour, je souhaite commander "+product.name+" (article "+number+"). Merci de m'envoyer le prix et les informations de disponibilité."
+      ?"Guten Tag, ich möchte "+product.name+" (Artikel "+number+") bestellen. Bitte senden Sie mir den Preis und Informationen zur Verfügbarkeit.";
+    button.href="https://wa.me/237659359179?text="+encodeURIComponent(message);
+  });
+
+  document.querySelectorAll(".new-badge").forEach(badge=>{
+    badge.textContent=language==="fr"?"NOUVEAU":"NEU";
+  });
+
+  document.querySelectorAll(".promo-badge").forEach(badge=>{
+    badge.textContent=language==="fr"?"🔥 PROMOTION":"🔥 ANGEBOT";
+  });
+}
+
+const browserLanguage=(navigator.language||"fr").toLowerCase();
+if(browserLanguage.startsWith("de")){
+  changeLanguage("de");
+}else{
+  changeLanguage("fr");
+}
 </script>
+
 </body>
 </html>
