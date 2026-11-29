@@ -88,29 +88,27 @@ footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin
 <p data-fr="Vente en gros et au détail" data-de="Großhandel und Einzelhandel">Vente en gros et au détail</p>
 </footer>
 <script>
-
-const products = [
-{image:"IMG-20261128-WA0085.jpg",name:"Chaussures",category:"accessoires",isNew:true,onSale:true},
-{image:"IMG-20261128-WA0087.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0088.jpg",name:"Maillot",category:"vetements",onSale:true},
-{image:"IMG-20261128-WA0089.jpg",name:"Perruque",category:"accessoires",onSale:true},
-{image:"IMG-20261128-WA0090.jpg",name:"Talons",category:"accessoires",onSale:true},
-{image:"IMG-20261128-WA0091.jpg",name:"Perruque",category:"accessoires"},
-{image:"IMG-20261128-WA0092.jpg",name:"Talons",category:"accessoires",isNew:true},
-{image:"IMG-20261128-WA0093.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0094.jpg",name:"Talons",category:"accessoires",onSale:true},
-{image:"IMG-20261128-WA0096.jpg",name:"Cagoule",category:"vetements"},
-{image:"IMG-20261128-WA0098.jpg",name:"Maillot",category:"vetements",isNew:true,onSale:true},
-{image:"IMG-20261128-WA0100.jpg",name:"Talons",category:"accessoires"},
-{image:"IMG-20261128-WA0101.jpg",name:"Short",category:"vetements"},
-{image:"IMG-20261128-WA0103.jpg",name:"Voiture",category:"vehicules"},
-{image:"IMG-20261128-WA0104.jpg",name:"Talons",category:"accessoires"},
-{image:"IMG-20261128-WA0105.jpg",name:"Robe",category:"vetements"},
-{image:"IMG-20261128-WA0106.jpg",name:"Complet",category:"vetements",onSale:true},
-{image:"IMG-20261128-WA0097.jpg",name:"Talons",category:"accessoires",isNew:true,onSale:true},
-{image:"IMG-20261128-WA0108.jpg",name:"Perruque",category:"accessoires",onSale:true}
+const images = [
+"IMG-20261128-WA0085.jpg",
+"IMG-20261128-WA0087.jpg",
+"IMG-20261128-WA0088.jpg",
+"IMG-20261128-WA0089.jpg",
+"IMG-20261128-WA0090.jpg",
+"IMG-20261128-WA0091.jpg",
+"IMG-20261128-WA0092.jpg",
+"IMG-20261128-WA0093.jpg",
+"IMG-20261128-WA0094.jpg",
+"IMG-20261128-WA0096.jpg",
+"IMG-20261128-WA0098.jpg",
+"IMG-20261128-WA0100.jpg",
+"IMG-20261128-WA0101.jpg",
+"IMG-20261128-WA0103.jpg",
+"IMG-20261128-WA0104.jpg",
+"IMG-20261128-WA0105.jpg",
+"IMG-20261128-WA0106.jpg",
+"IMG-20261128-WA0097.jpg",
+"IMG-20261128-WA0108.jpg"
 ];
-
 const gallery = document.getElementById("gallery");
 images.forEach((image,index) => {
   const number = String(index + 1).padStart(2,"0");
