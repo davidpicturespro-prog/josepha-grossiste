@@ -92,6 +92,16 @@ footer{background:#061d43;color:white;text-align:center;padding:22px 12px;margin
 </section>
 <section id="articles">
 <h2 class="section-title" data-fr="Découvrez nos articles" data-de="Entdecken Sie unsere Produkte">Découvrez nos articles</h2>
+
+<div style="max-width:550px;margin:0 auto 25px;">
+  <input
+    type="search"
+    id="productSearch"
+    placeholder="🔎 Rechercher un produit..."
+    data-fr-placeholder="🔎 Rechercher un produit..."
+    data-de-placeholder="🔎 Produkt suchen..."
+    style="width:100%;padding:15px;border:2px solid #082b64;border-radius:10px;font-size:16px;">
+</div>
 <div class="filters">
 <button class="filter-btn active" data-category="all" data-fr="Tous les produits" data-de="Alle Produkte" onclick="filterProducts('all',this)">Tous les produits</button>
 <button class="filter-btn" data-category="vetements" data-fr="Vêtements" data-de="Kleidung" onclick="filterProducts('vetements',this)">Vêtements</button>
@@ -213,10 +223,40 @@ function changeLanguage(language) {
     button.textContent = button.getAttribute("data-" + language);
   });
 }
-function filterProducts(category,button) {
+
+let selectedCategory = "all";
+
+function applyProductFilters() {
+  const search = document.getElementById("productSearch").value
+    .toLowerCase()
+    .trim();
+
   document.querySelectorAll(".product").forEach(product => {
-    product.hidden = category !== "all" && product.dataset.category !== category;
+    const name = product.querySelector("h3").textContent.toLowerCase();
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.dataset.category === selectedCategory;
+
+    const matchesSearch = name.includes(search);
+
+    product.hidden = !(matchesCategory && matchesSearch);
   });
+}
+
+function filterProducts(category,button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".filter-btn").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  applyProductFilters();
+}
+
+document.getElementById("productSearch").addEventListener("input", applyProductFilters);
+
   document.querySelectorAll(".filter-btn").forEach(item => item.classList.remove("active"));
   button.classList.add("active");
 }
